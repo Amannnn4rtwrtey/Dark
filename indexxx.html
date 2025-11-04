@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarkFrame Studios - Project Management</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <style>
+        /* CSS RESET & BASE STYLES */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        :root {
+            --bg-color: #0b0b0d; --panel-color: #121214; --accent-red: #e23b3b; --text-color: #e9e9e9;
+            --glow-color: rgba(226, 59, 59, 0.7); --font-heading: 'Creepster', cursive; --font-body: 'Poppins', sans-serif;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background-color: var(--bg-color); color: var(--text-color); overflow-x: hidden; }
+        
+        /* SPLASH SCREEN WITH GLITCH ANIMATION */
+        #splash-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: var(--bg-color);
+            display: flex; justify-content: center; align-items: center; z-index: 10000; opacity: 1; transition: opacity 1.5s ease-out;
+        }
+        #splash-screen.hidden { opacity: 0; pointer-events: none; }
+        .splash-text {
+            font-family: var(--font-heading); font-size: 3rem; color: var(--accent-red); text-shadow: 0 0 20px var(--glow-color);
+            position: relative; animation: flicker 3s infinite alternate;
+        }
+        .splash-text::before, .splash-text::after {
+            content: 'Entering the DarkFrame…'; position: absolute; top: 0; left: 0; background: var(--bg-color); overflow: hidden; clip: rect(0, 900px, 0, 0);
+        }
+        .splash-text::before { left: -2px; text-shadow: 1px 0 blue; animation: glitch-left 2s infinite linear alternate-reverse; }
+        .splash-text::after { left: 2px; text-shadow: -1px 0 red; animation: glitch-right 2s infinite linear alternate-reverse; }
+        @keyframes flicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px var(--glow-color), 0 0 20px var(--glow-color); } 20%, 24%, 55% { text-shadow: none; } }
+        @keyframes glitch-left { 0%, 100% { clip: rect(42px, 9999px, 44px, 0); } 5% { clip: rect(12px, 9999px, 5px, 0); } 10% { clip: rect(3px, 9999px, 78px, 0); } 15% { clip: rect(45px, 9999px, 23px, 0); } 20% { clip: rect(89px, 9999px, 45px, 0); } 25% { clip: rect(34px, 9999px, 12px, 0); } 30% { clip: rect(67px, 9999px, 33px, 0); } 35% { clip: rect(21px, 9999px, 88px, 0); } 40% { clip: rect(56px, 9999px, 69px, 0); } 45% { clip: rect(13px, 9999px, 55px, 0); } 50% { clip: rect(78px, 9999px, 33px, 0); } 55% { clip: rect(3px, 9999px, 56px, 0); } 60% { clip: rect(22px, 9999px, 78px, 0); } 65% { clip: rect(90px, 9999px, 4px, 0); } 70% { clip: rect(45px, 9999px, 88px, 0); } 75% { clip: rect(11px, 9999px, 46px, 0); } 80% { clip: rect(77px, 9999px, 23px, 0); } 85% { clip: rect(23px, 9999px, 78px, 0); } 90% { clip: rect(69px, 9999px, 43px, 0); } 95% { clip: rect(3px, 9999px, 79px, 0); } }
+        @keyframes glitch-right { 0%, 100% { clip: rect(21px, 9999px, 89px, 0); } 5% { clip: rect(45px, 9999px, 11px, 0); } 10% { clip: rect(67px, 9999px, 3px, 0); } 15% { clip: rect(21px, 9999px, 78px, 0); } 20% { clip: rect(55px, 9999px, 23px, 0); } 25% { clip: rect(10px, 9999px, 55px, 0); } 30% { clip: rect(34px, 9999px, 8px, 0); } 35% { clip: rect(78px, 9999px, 44px, 0); } 40% { clip: rect(1px, 9999px, 69px, 0); } 45% { clip: rect(46px, 9999px, 33px, 0); } 50% { clip: rect(12px, 9999px, 78px, 0); } 55% { clip: rect(88px, 9999px, 43px, 0); } 60% { clip: rect(21px, 9999px, 79px, 0); } 65% { clip: rect(65px, 9999px, 2px, 0); } 70% { clip: rect(11px, 9999px, 55px, 0); } 75% { clip: rect(69px, 9999px, 23px, 0); } 80% { clip: rect(3px, 9999px, 79px, 0); } 85% { clip: rect(89px, 9999px, 43px, 0); } 90% { clip: rect(21px, 9999px, 78px, 0); } 95% { clip: rect(55px, 9999px, 12px, 0); } }
+
+        /* AUTHENTICATION PAGE */
+        .auth-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; animation: fadeIn 1.5s ease-in; }
+        .auth-form { background: var(--panel-color); padding: 40px; border-radius: 10px; border: 1px solid var(--accent-red); box-shadow: 0 0 30px var(--glow-color); width: 100%; max-width: 400px; }
+        .auth-form h1 { font-family: var(--font-heading); color: var(--accent-red); text-align: center; font-size: 3rem; margin-bottom: 20px; text-shadow: 0 0 15px var(--glow-color); }
+        .input-group { position: relative; margin-bottom: 25px; }
+        .input-group input, .input-group select { width: 100%; padding: 12px; background: #222; border: 1px solid #444; border-radius: 5px; color: var(--text-color); font-size: 1rem; transition: border-color 0.3s, box-shadow 0.3s; }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: var(--accent-red); box-shadow: 0 0 10px var(--glow-color); }
+        .password-toggle { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none; color: #888; }
+        .auth-options { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; margin-bottom: 20px; }
+        .auth-button { width: 100%; padding: 12px; background: var(--accent-red); border: none; border-radius: 5px; color: white; font-size: 1.1rem; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 10px var(--glow-color); display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .auth-button:hover { transform: translateY(-3px); box-shadow: 0 0 25px var(--glow-color); }
+        .auth-switch { text-align: center; margin-top: 20px; } .auth-switch a { color: var(--accent-red); text-decoration: none; font-weight: bold; }
+        
+        /* MAIN APP STYLES */
+        #app { display: none; grid-template-columns: 240px 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "sidebar header" "sidebar main" "sidebar footer"; min-height: 100vh; }
+        .app-header { grid-area: header; display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--panel-color); border-bottom: 1px solid var(--accent-red); }
+        .app-header .logo { font-family: var(--font-heading); font-size: 2.5rem; color: var(--accent-red); text-shadow: 0 0 15px var(--glow-color); }
+        .sidebar { grid-area: sidebar; background: var(--panel-color); padding: 2rem 1rem; display: flex; flex-direction: column; border-right: 1px solid #333; }
+        .sidebar nav ul { list-style: none; }
+        .sidebar nav li a { display: flex; align-items: center; gap: 12px; color: var(--text-color); text-decoration: none; padding: 1rem; margin-bottom: 0.5rem; border-radius: 5px; transition: all 0.3s; }
+        .sidebar nav li a .fa-solid { width: 20px; text-align: center; }
+        .sidebar nav li a.active, .sidebar nav li a:hover { background-color: var(--accent-red); color: white; box-shadow: 0 0 15px var(--glow-color); transform: translateX(5px); }
+        .main-content { grid-area: main; padding: 2rem; overflow-y: auto; }
+        .page { display: none; animation: fadeIn 0.5s ease-in-out; } .page.active { display: block; }
+        .page-header { font-family: var(--font-heading); font-size: 3rem; color: var(--text-color); margin-bottom: 2rem; border-bottom: 1px solid var(--accent-red); padding-bottom: 1rem; }
+        
+        /* COMPONENTS */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: var(--panel-color); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--accent-red); transition: transform 0.3s, box-shadow 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .stat-card h3 { font-size: 1rem; color: #aaa; } .stat-card p { font-size: 2.5rem; font-weight: bold; }
+        #projects-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+        .project-card { background-color: var(--panel-color); padding: 1.5rem; border-radius: 8px; border: 1px solid #333; transition: all 0.3s; display: flex; flex-direction: column; }
+        .project-card:hover { border-color: var(--accent-red); box-shadow: 0 0 15px var(--glow-color); transform: scale(1.02); }
+        .project-card-footer { margin-top: auto; padding-top: 1rem; display: flex; gap: 10px; }
+        .progress-bar-container { width: 100%; background: #333; border-radius: 5px; margin: 1rem 0; overflow: hidden; }
+        .progress-bar { height: 10px; background: var(--accent-red); border-radius: 5px; box-shadow: 0 0 10px var(--glow-color); transition: width 0.5s ease-in-out; }
+        .chat-container { display: flex; flex-direction: column; height: 70vh; background: var(--panel-color); border-radius: 8px; border: 1px solid #333; }
+        .chat-messages { flex-grow: 1; padding: 1rem; overflow-y: auto; }
+        .message-bubble { max-width: 70%; padding: 0.8rem 1rem; border-radius: 15px; margin-bottom: 1rem; line-height: 1.4; word-wrap: break-word; }
+        .message-bubble.sent { background-color: var(--accent-red); color: white; border-bottom-right-radius: 3px; margin-left: auto; }
+        .message-bubble.received { background-color: #333; border-bottom-left-radius: 3px; margin-right: auto; }
+        .chat-input { display: flex; padding: 1rem; border-top: 1px solid #444; }
+        .chat-input input { flex-grow: 1; padding: 0.8rem; border-radius: 20px; border: 1px solid #555; background: #222; color: var(--text-color); }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+        .modal.visible { display: flex; animation: fadeIn 0.3s; }
+        .modal-content { background: var(--panel-color); padding: 2rem; border-radius: 8px; border: 1px solid var(--accent-red); box-shadow: 0 0 25px var(--glow-color); width: 100%; max-width: 500px; animation: slideInUp 0.4s; }
+        .team-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+        .team-member-card { background: var(--panel-color); border: 1px solid #333; padding: 1.5rem; border-radius: 8px; transition: all 0.3s; }
+        .team-member-card:hover { border-color: var(--accent-red); }
+        .team-member-card h4 { font-size: 1.2rem; color: var(--accent-red); } .team-member-card p { color: #aaa; }
+        .broadcast-box { background: var(--panel-color); border: 1px solid var(--accent-red); box-shadow: 0 0 15px var(--glow-color); padding: 1.5rem; margin-top: 2rem; border-radius: 8px; }
+        #broadcast-message-display { padding: 10px; background: #000; border-radius: 5px; min-height: 40px; margin-bottom: 1rem; color: var(--accent-red); text-shadow: 0 0 8px var(--glow-color); white-space: pre-wrap; }
+        .progress-chart-container { display: flex; justify-content: center; align-items: center; padding: 2rem; background: var(--panel-color); border-radius: 8px; }
+        .progress-circle { width: 200px; height: 200px; position: relative; }
+        .progress-circle svg { transform: rotate(-90deg); }
+        .progress-circle-bg { fill: none; stroke: #333; stroke-width: 15; }
+        .progress-circle-bar { fill: none; stroke: var(--accent-red); stroke-width: 15; stroke-linecap: round; transition: stroke-dashoffset 1.5s ease-out; }
+        .progress-circle-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 2.5rem; font-weight: bold; }
+        #notification-popup { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background-color: var(--accent-red); color: white; padding: 1rem 1.5rem; border-radius: 5px; box-shadow: 0 0 20px var(--glow-color); z-index: 2000; transition: bottom 0.5s ease-in-out; }
+        #notification-popup.show { bottom: 20px; }
+        
+        /* MOBILE NAVIGATION & RESPONSIVENESS */
+        #mobile-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; background-color: var(--panel-color); border-top: 1px solid var(--accent-red); justify-content: space-around; padding: 0.5rem 0; z-index: 500; }
+        #mobile-nav a { color: var(--text-color); text-decoration: none; padding: 0.5rem; text-align: center; font-size: 0.7rem; border-radius: 5px; transition: all 0.3s; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        #mobile-nav a .fa-solid { font-size: 1.2rem; }
+        #mobile-nav a.active { color: var(--accent-red); text-shadow: 0 0 10px var(--glow-color); }
+        @media (max-width: 768px) {
+            #app { grid-template-columns: 1fr; grid-template-areas: "header" "main" "footer"; }
+            .sidebar { display: none; } #mobile-nav { display: flex; }
+            .main-content { padding: 1rem; padding-bottom: 80px; }
+            .app-header { padding: 1rem; text-align: center; } .app-header .logo { font-size: 2rem; } .page-header { font-size: 2.5rem; }
+            .splash-text { font-size: 2rem; }
+        }
+        
+        /* UTILITY CLASSES */
+        .hidden { display: none !important; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: all 0.3s; }
+        .btn-primary { background: var(--accent-red); color: white; box-shadow: 0 0 10px var(--glow-color); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 20px var(--glow-color); }
+        .btn-secondary { background: #444; color: white; } .btn-secondary:hover { background: #555; }
+        .guest-button { background: transparent; border: 1px solid #555; color: #aaa; margin-top: 15px; width: 100%; }
+        .guest-button:hover { background: #222; color: white; }
+        #firebase-status { text-align: center; color: #888; font-size: 0.8rem; margin-top: 20px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideInUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+    <div id="splash-screen"><div class="splash-text">Entering the DarkFrame…</div></div>
+    <div id="auth-page" class="auth-container">
+        <div class="auth-form">
+            <h1 id="auth-title">Login</h1>
+            <form id="login-form">
+                <div class="input-group"><input type="email" id="email" placeholder="Email" required></div>
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <i class="fa-solid fa-eye password-toggle"></i>
+                </div>
+                <div class="auth-options"><label><input type="checkbox" id="remember-me"> Remember Me</label><a href="#" style="color: #aaa;">Forgot Password?</a></div>
+                <button type="submit" class="auth-button"><i class="fa-solid fa-right-to-bracket"></i><span>Login</span></button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="switch-to-signup">Sign Up</a></p>
+            <div id="firebase-status"></div>
+            <button id="guest-login-btn" class="btn guest-button"><i class="fa-solid fa-user-secret"></i><span>Continue in Offline Mode</span></button>
+        </div>
+    </div>
+    <div id="app">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#dashboard" class="nav-link active"><i class="fa-solid fa-border-all"></i><span>Dashboard</span></a></li>
+                    <li><a href="#projects" class="nav-link"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></a></li>
+                    <li><a href="#chat" class="nav-link"><i class="fa-solid fa-comments"></i><span>Chat</span></a></li>
+                    <li><a href="#ai-studio" class="nav-link"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Studio</span></a></li>
+                    <li><a href="#community" class="nav-link"><i class="fa-solid fa-users"></i><span>Community</span></a></li>
+                    <li id="admin-nav-link" class="hidden"><a href="#admin" class="nav-link"><i class="fa-solid fa-user-shield"></i><span>Admin Panel</span></a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary logout-btn" id="logout-button"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></button>
+        </aside>
+        <header class="app-header">
+            <div class="logo">DarkFrame Studios</div><div id="welcome-message">Welcome, User</div>
+        </header>
+        <main class="main-content">
+            <section id="dashboard" class="page active">
+                <h2 class="page-header">Dashboard</h2>
+                <div class="stats-grid">
+                    <div class="stat-card"><h3>Total Projects</h3><p id="stats-total-projects">0</p></div>
+                    <div class="stat-card"><h3>Active Team</h3><p id="stats-team-members">0</p></div>
+                    <div class="stat-card"><h3>Completed</h3><p id="stats-completed-projects">0</p></div>
+                    <div class="stat-card"><h3>Pending Tasks</h3><p id="stats-pending-tasks">0</p></div>
+                </div>
+                <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Studio Progress</h3>
+                <div class="progress-chart-container">
+                    <div class="progress-circle">
+                        <svg width="200" height="200" viewBox="0 0 200 200">
+                            <circle class="progress-circle-bg" cx="100" cy="100" r="85"></circle>
+                            <circle id="progress-bar" class="progress-circle-bar" cx="100" cy="100" r="85"></circle>
+                        </svg>
+                        <div id="progress-text" class="progress-circle-text">0%</div>
+                    </div>
+                </div>
+            </section>
+            <section id="projects" class="page">
+                <h2 class="page-header">Projects</h2>
+                <button id="add-project-btn" class="btn btn-primary" style="margin-bottom: 1.5rem;"><i class="fa-solid fa-plus"></i><span>Add New Project</span></button>
+                <div id="projects-list"></div>
+            </section>
+            <section id="chat" class="page">
+                <h2 class="page-header">Team Chat</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages"></div>
+                    <form class="chat-input" id="chat-form">
+                        <input type="text" id="chat-message-input" placeholder="Type your message..." autocomplete="off">
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+            <section id="ai-studio" class="page">
+                 <h2 class="page-header">AI Studio</h2>
+                 <p style="margin-bottom: 1.5rem; color: #aaa;">Get script ideas, character descriptions, or scene settings from our AI assistant.</p>
+                 <button id="ask-ai-btn" class="btn btn-primary"><i class="fa-solid fa-robot"></i><span>Ask DarkFrame AI</span></button>
+            </section>
+            <section id="community" class="page">
+                 <h2 class="page-header">Team & Community</h2>
+                 <h3>Current Team</h3>
+                 <div id="team-list" class="team-list"></div>
+                 <div class="broadcast-box">
+                    <h3>Community Broadcast</h3>
+                    <div id="broadcast-message-display"></div>
+                    <!-- Yeh section sirf Admin (Aryan) ko dikhega -->
+                    <div id="admin-broadcast-controls" class="hidden" style="margin-top: 1rem;">
+                        <textarea id="broadcast-input" style="width:100%; padding: 10px; background: #222; color: #eee; border: 1px solid #444; border-radius: 5px;" rows="3" placeholder="Announce something to the whole team..."></textarea>
+                        <button id="send-broadcast-btn" class="btn btn-primary" style="margin-top: 0.5rem;"><i class="fa-solid fa-bullhorn"></i><span>Send Broadcast</span></button>
+                    </div>
+                 </div>
+            </section>
+            <section id="admin" class="page">
+                <h2 class="page-header">Admin Panel</h2>
+                <p>Welcome, Admin. More features like user management and detailed analytics will be available here.</p>
+            </section>
+        </main>
+        <footer style="grid-area: footer; text-align: center; padding: 1rem; font-size: 0.9rem; color: #777;">© 2025 DarkFrame Studios — Created by Aryan & Team.</footer>
+    </div>
+    <nav id="mobile-nav">
+        <a href="#dashboard" class="mobile-nav-link active"><i class="fa-solid fa-border-all"></i><span>Dashboard</span></a>
+        <a href="#projects" class="mobile-nav-link"><i class="fa-solid fa-diagram-project"></i><span>Projects</span></a>
+        <a href="#chat" class="mobile-nav-link"><i class="fa-solid fa-comments"></i><span>Chat</span></a>
+        <a href="#community" class="mobile-nav-link"><i class="fa-solid fa-users"></i><span>Community</span></a>
+    </nav>
+    <div id="project-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="project-modal-title" style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 1.5rem;">Add New Project</h3>
+            <form id="project-form">
+                <input type="hidden" id="project-id">
+                <div class="input-group"><input type="text" id="project-title" placeholder="Project Title" required></div>
+                <div class="input-group"><textarea id="project-description" rows="3" placeholder="Description..." style="width:100%; padding:10px; background: #222; color: #eee; border: 1px solid #444; border-radius: 5px;"></textarea></div>
+                <div class="input-group">
+                    <label for="project-progress">Progress (<span id="progress-value">0</span>%)</label>
+                    <input type="range" id="project-progress" min="0" max="100" value="0" style="width: 100%; margin-top: 5px;">
+                </div>
+                <div class="input-group">
+                    <label for="project-member">Assign to</label>
+                    <select id="project-member" required></select>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                    <button type="submit" class="btn btn-primary" style="flex-grow: 1;"><i class="fa-solid fa-save"></i><span>Save Project</span></button>
+                    <button type="button" class="btn btn-secondary" onclick="document.getElementById('project-modal').classList.remove('visible')"><i class="fa-solid fa-times"></i><span>Cancel</span></button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="ai-modal" class="modal">
+        <div class="modal-content" style="display: flex; flex-direction: column; height: 85vh; max-height: 600px;">
+            <h3 style="font-family: var(--font-heading); font-size: 2rem;">Ask DarkFrame AI</h3>
+            <div id="ai-chat-messages" class="chat-messages" style="flex-grow: 1; margin: 1rem 0;"></div>
+            <form id="ai-form" class="chat-input">
+                <input type="text" id="ai-input" placeholder="e.g., 'Describe a haunted forest scene...'">
+                <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+             <button type="button" class="btn btn-secondary" style="margin-top: 1rem;" onclick="document.getElementById('ai-modal').classList.remove('visible')"><i class="fa-solid fa-times"></i><span>Close</span></button>
+        </div>
+    </div>
+    <div id="notification-popup"></div>
+
+    <!-- === STEP 1: IS POORE BLOCK KO UNCOMMENT KAREIN AUR APNI DETAILS BHARIEN === -->
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script>
+        // --- APNE FIREBASE PROJECT KI DETAILS YAHAN REPLACE KAREIN ---
+        const firebaseConfig = {
+  apiKey: "AIzaSyB-m1E1qmtNckX1cPXZX8Ho8da6gIi-tmM",
+  authDomain: "darkframe-2d701.firebaseapp.com",
+  databaseURL: "https://darkframe-2d701-default-rtdb.firebaseio.com",
+  projectId: "darkframe-2d701",
+  storageBucket: "darkframe-2d701.firebasestorage.app",
+  messagingSenderId: "892583025493",
+  appId: "1:892583025493:web:b9389e36a07d6fb48eaddc"
+};
+        
+        // Firebase ko initialize karein
+        firebase.initializeApp(firebaseConfig);
+    </script>
+   
+    
+    <script>
+        // Splash screen ko hatane ka logic, taaki app kabhi atke nahi
+        (function() {
+            const splashScreen = document.getElementById('splash-screen');
+            setTimeout(() => {
+                if (splashScreen) splashScreen.classList.add('hidden');
+            }, 3000);
+        })();
+
+        // Main app logic
+        document.addEventListener('DOMContentLoaded', () => {
+            let firebaseApp = null;
+            
+            // Check karein ki Firebase connect hua hai ya nahi
+            if (typeof firebase !== 'undefined' && firebase.apps.length > 0) {
+                firebaseApp = { auth: firebase.auth(), db: firebase.database() };
+                document.getElementById('firebase-status').textContent = 'Firebase Connected. Ready for Login.';
+                document.getElementById('guest-login-btn').style.display = 'none';
+            } else {
+                document.getElementById('firebase-status').textContent = 'App is in offline mode. Connect Firebase to enable login.';
+                console.warn("Firebase not found. Running in offline mode using localStorage.");
+            }
+
+            const AppState = {
+                get: (key) => JSON.parse(localStorage.getItem(key)) || [],
+                set: (key, value) => localStorage.setItem(key, JSON.stringify(value)),
+                getCurrentUser: () => JSON.parse(sessionStorage.getItem('darkframe_currentUser')),
+                setCurrentUser: (user) => sessionStorage.setItem('darkframe_currentUser', JSON.stringify(user)),
+                clearCurrentUser: () => sessionStorage.removeItem('darkframe_currentUser'),
+            };
+
+            const authPage = document.getElementById('auth-page');
+            const appPage = document.getElementById('app');
+            const loginForm = document.getElementById('login-form');
+            let isLogin = true;
+
+            // --- AUTHENTICATION ---
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!firebaseApp) {
+                    alert("Cannot login/signup. Please connect Firebase first by following the steps in the code.");
+                    return;
+                }
+                
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value.trim();
+                
+                if (isLogin) {
+                    firebaseApp.auth.signInWithEmailAndPassword(email, password)
+                        .catch(error => alert(`Login Failed: ${error.message}`));
+                } else {
+                    const username = email.split('@')[0].replace(/[^a-zA-Z0-9]/g, '');
+                    firebaseApp.auth.createUserWithEmailAndPassword(email, password)
+                        .then(userCredential => {
+                            const newUser = { uid: userCredential.user.uid, username, email, role: username.toLowerCase() === 'aryan' ? 'Admin' : 'Member' };
+                            return firebaseApp.db.ref('users/' + newUser.uid).set(newUser);
+                        })
+                        .catch(error => alert(`Signup Failed: ${error.message}`));
+                }
+            });
+
+            document.getElementById('guest-login-btn').addEventListener('click', () => {
+                const guestUser = { username: 'Aryan', role: 'Admin', isGuest: true };
+                AppState.setCurrentUser(guestUser);
+                showApp(guestUser);
+            });
+
+            document.getElementById('logout-button').addEventListener('click', () => {
+                if (confirm("Are you sure you want to logout?")) {
+                    AppState.clearCurrentUser();
+                    if (firebaseApp) firebaseApp.auth.signOut();
+                    else window.location.reload();
+                }
+            });
+
+            document.getElementById('switch-to-signup').addEventListener('click', (e) => {
+                e.preventDefault(); isLogin = !isLogin; loginForm.reset();
+                document.getElementById('auth-title').textContent = isLogin ? 'Login' : 'Sign Up';
+                loginForm.querySelector('button span').textContent = isLogin ? 'Login' : 'Sign Up';
+                document.getElementById('switch-to-signup').innerHTML = isLogin ? "Don't have an account? <a href='#'>Sign Up</a>" : "Already have an account? <a href='#'>Login</a>";
+            });
+            
+            document.querySelector('.password-toggle').addEventListener('click', (e) => {
+                const passwordInput = document.getElementById('password');
+                const isPassword = passwordInput.type === 'password';
+                passwordInput.type = isPassword ? 'text' : 'password';
+                e.target.classList.toggle('fa-eye', !isPassword);
+                e.target.classList.toggle('fa-eye-slash', isPassword);
+            });
+            
+            function showApp(currentUser) {
+                authPage.style.display = 'none'; appPage.style.display = 'grid';
+                document.getElementById('welcome-message').textContent = `Welcome, ${currentUser.username}`;
+                if (currentUser.role === 'Admin') {
+                    document.getElementById('admin-nav-link').classList.remove('hidden');
+                    document.getElementById('admin-broadcast-controls').classList.remove('hidden');
+                } else {
+                    document.getElementById('admin-nav-link').classList.add('hidden');
+                    document.getElementById('admin-broadcast-controls').classList.add('hidden');
+                }
+                loadInitialData(currentUser);
+            }
+            
+            function loadInitialData(user) {
+                if (user.isGuest || !firebaseApp) {
+                    updateDashboard(); renderProjects(); renderTeamMembers(); renderBroadcastMessage(); populateTeamDropdown();
+                } else {
+                    // Firebase se real-time data load karna
+                    firebaseApp.db.ref('projects').on('value', snapshot => {
+                        const projectsData = snapshot.val() || {};
+                        const projectsArray = Object.keys(projectsData).map(key => ({ id: key, ...projectsData[key] }));
+                        AppState.set('projects', projectsArray);
+                        renderProjects();
+                        updateDashboard();
+                    });
+                    // Baki data bhi aise hi load hoga...
+                    renderTeamMembers(); renderBroadcastMessage(); populateTeamDropdown();
+                }
+            }
+
+            // Automatic login check with Firebase
+            if (firebaseApp) {
+                firebaseApp.auth.onAuthStateChanged(user => {
+                    if (user) {
+                        firebaseApp.db.ref('users/' + user.uid).once('value').then(snapshot => {
+                            const userData = snapshot.val();
+                            if(userData) {
+                                const loggedInUser = { ...userData, uid: user.uid, email: user.email };
+                                AppState.setCurrentUser(loggedInUser);
+                                showApp(loggedInUser);
+                            } else { // Agar user auth me hai par database me nahi
+                                firebaseApp.auth.signOut();
+                            }
+                        });
+                    } else {
+                        // User sign out hai, isliye login page dikhaye
+                        authPage.style.display = 'flex';
+                        appPage.style.display = 'none';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(link => {
+                link.addEventListener('click', e => {
+                    e.preventDefault(); const targetId = link.getAttribute('href').substring(1);
+                    document.querySelectorAll('.page').forEach(page => page.classList.toggle('active', page.id === targetId));
+                    document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(nav => nav.classList.remove('active'));
+                    document.querySelectorAll(`[href="#${targetId}"]`).forEach(l => l.classList.add('active'));
+                });
+            });
+
+            function updateDashboard() {
+                const projects = AppState.get('projects');
+                const team = AppState.get('team').length > 0 ? AppState.get('team') : [{ name: 'Aryan', role: 'Admin' }, { name: 'Yash', role: 'Animator' }];
+                const completedProjects = projects.filter(p => p.progress == 100).length;
+                const pendingTasks = projects.length - completedProjects;
+                document.getElementById('stats-total-projects').textContent = projects.length; document.getElementById('stats-team-members').textContent = team.length;
+                document.getElementById('stats-completed-projects').textContent = completedProjects; document.getElementById('stats-pending-tasks').textContent = pendingTasks;
+                updateCircularProgress(projects);
+            }
+            
+            const projectModal=document.getElementById("project-modal"),projectForm=document.getElementById("project-form");document.getElementById("add-project-btn").addEventListener("click",()=>{projectForm.reset(),document.getElementById("project-id").value="",document.getElementById("project-modal-title").textContent="Add New Project",document.getElementById("progress-value").textContent="0",projectModal.classList.add("visible")}),projectForm.addEventListener("submit",e=>{e.preventDefault();const t=document.getElementById("project-id").value,o={title:document.getElementById("project-title").value,description:document.getElementById("project-description").value,progress:document.getElementById("project-progress").value,assignedTo:document.getElementById("project-member").value,updatedAt:(new Date).toISOString()};let n=AppState.get("projects");const d=t||`proj_${Date.now()}`;o.id=d;let i;i=t?n.map(e=>e.id==t?o:e):[...n,o],AppState.set("projects",i),firebaseApp&&firebaseApp.db.ref("projects/"+d).set(o),renderProjects(),updateDashboard(),projectModal.classList.remove("visible"),showNotification("Project saved successfully!")}),document.getElementById("project-progress").oninput=function(){document.getElementById("progress-value").textContent=this.value};
+            function renderTeamMembers(){const e=document.getElementById("team-list"),t=AppState.get("team").length>0?AppState.get("team"):[{name:"Aryan",role:"Admin"},{name:"Yash",role:"Animator"}];AppState.set("team",t),e.innerHTML="",t.forEach(t=>{const o=document.createElement("div");o.className="team-member-card",o.innerHTML=`<h4>${t.name}</h4><p>${t.role}</p>`,e.appendChild(o)})}
+            document.getElementById("send-broadcast-btn").addEventListener("click",()=>{const e=document.getElementById("broadcast-input").value;if(e.trim()){const t={message:e,date:(new Date).toISOString()};AppState.set("broadcast",t),firebaseApp&&firebaseApp.db.ref("community/broadcast").set(t),renderBroadcastMessage(),document.getElementById("broadcast-input").value="",showNotification("Broadcast sent!")}});
+            const aiModal=document.getElementById("ai-modal");document.getElementById("ask-ai-btn").addEventListener("click",()=>aiModal.classList.add("visible"));
+            
+            document.getElementById('ai-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = document.getElementById('ai-input').value;
+                if (!query.trim()) return;
+                addAiMessage(query, 'sent');
+                document.getElementById('ai-input').value = '';
+                addAiMessage("Thinking...", 'received', true);
+                
+                // --- STEP 2: YAHAN APNI OPENAI API KEY REPLACE KAREIN ---
+                const OPENAI_API_KEY = "sk-...REPLACE_WITH_YOUR_OPENAI_API_KEY";
+                
+                if (OPENAI_API_KEY.includes("REPLACE")) {
+                    setTimeout(() => { updateLastAiMessage("This is a simulated response. Please add your OpenAI API key to get a real answer."); }, 1500);
+                } else {
+                    fetchOpenAIResponse(query, OPENAI_API_KEY);
+                }
+            });
+
+            async function fetchOpenAIResponse(prompt, apiKey) {
+                try {
+                    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
+                        body: JSON.stringify({ model: "gpt-3.5-turbo", messages: [{ role: "user", content: prompt }], max_tokens: 150 })
+                    });
+                    if (!response.ok) throw new Error(`API Error: ${response.statusText}`);
+                    const data = await response.json();
+                    updateLastAiMessage(data.choices[0].message.content.trim());
+                } catch (error) {
+                    console.error("OpenAI API Error:", error);
+                    updateLastAiMessage("Failed to get AI response. Check the console for errors and your API key.");
+                }
+            }
+            
+            function updateCircularProgress(e){const t=e.length,o=e.filter(e=>100==e.progress).length,n=t>0?Math.round(o/t*100):0,d=document.getElementById("progress-bar"),i=document.getElementById("progress-text");if(!d||!i)return;const l=d.r.baseVal.value,a=2*Math.PI*l,s=a-n/100*a;d.style.strokeDasharray=`${a} ${a}`,d.style.strokeDashoffset=s,i.textContent=`${n}%`}
+            function renderProjects(){const e=document.getElementById("projects-list"),t=AppState.get("projects");e.innerHTML="",0===t.length?e.innerHTML='<p style="color:#aaa;">No projects yet. Click \'Add New Project\' to get started.</p>':t.forEach(t=>{const o=document.createElement("div");o.className="project-card",o.innerHTML=`<h3>${t.title}</h3><p style="color:#aaa; margin-top:5px; margin-bottom:10px; font-size:0.9rem;">${t.description||"No description."}</p><p><strong>Assigned to:</strong> ${t.assignedTo}</p><div class="progress-bar-container"><div class="progress-bar" style="width: ${t.progress}%;"></div></div><p><strong>Progress:</strong> ${t.progress}%</p><small style="margin-top:10px; color:#777;">Last Updated: ${new Date(t.updatedAt).toLocaleDateString()}</small><div class="project-card-footer"><button class="btn btn-primary" onclick="editProject('${t.id}')"><i class="fa-solid fa-pen-to-square"></i></button><button class="btn btn-secondary" onclick="deleteProject('${t.id}')"><i class="fa-solid fa-trash"></i></button></div>`,e.appendChild(o)})}
+            window.editProject=e=>{const t=AppState.get("projects").find(t=>t.id===e);t&&(document.getElementById("project-id").value=t.id,document.getElementById("project-title").value=t.title,document.getElementById("project-description").value=t.description,document.getElementById("project-progress").value=t.progress,document.getElementById("progress-value").textContent=t.progress,document.getElementById("project-member").value=t.assignedTo,document.getElementById("project-modal-title").textContent="Edit Project",projectModal.classList.add("visible"))},window.deleteProject=e=>{if(confirm("Are you sure you want to permanently delete this project?")){let t=AppState.get("projects").filter(t=>t.id!==e);AppState.set("projects",t),renderProjects(),updateDashboard(),showNotification("Project deleted.")}};
+            function populateTeamDropdown(){const e=document.getElementById("project-member"),t=AppState.get("team");e.innerHTML="",t.forEach(t=>{const o=document.createElement("option");o.value=t.name,o.textContent=t.name,e.appendChild(o)})}
+            function renderBroadcastMessage(){const e=document.getElementById("broadcast-message-display"),t=JSON.parse(localStorage.getItem("broadcast"));e.textContent=t?t.message:"No new announcements."}
+            function addAiMessage(e,t,o=!1){const n=document.getElementById("ai-chat-messages"),d=document.createElement("div");d.className=`message-bubble ${t}`,o&&(d.id="typing-indicator"),d.textContent=e,n.appendChild(d),n.scrollTop=n.scrollHeight}
+            function updateLastAiMessage(e){const t=document.getElementById("typing-indicator");t&&(t.textContent=e,t.id="")}
+            function showNotification(e){const t=document.getElementById("notification-popup");t.textContent=e,t.classList.add("show"),setTimeout(()=>{t.classList.remove("show")},3e3)}
+        });
+    </script>
+</body>
+</html>
